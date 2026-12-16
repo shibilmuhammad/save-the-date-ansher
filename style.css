@@ -122,9 +122,7 @@ body.initial-lock {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgba(43, 3, 11, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(43, 3, 11, 0.9);
   border: 1px solid var(--color-gold-champagne);
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5), 0 0 10px var(--color-gold-glow);
   cursor: pointer;
@@ -133,6 +131,7 @@ body.initial-lock {
   justify-content: center;
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   padding: 0;
+  will-change: transform;
 }
 
 @media (min-width: 600px) {
@@ -212,6 +211,8 @@ body.initial-lock {
   height: 8px;
   background: var(--color-gold-soft);
   border-radius: 1px;
+  transform-origin: bottom center;
+  transform: scaleY(0.25);
 }
 
 .floating-music-btn.playing .music-waves span:nth-child(1) {
@@ -228,11 +229,11 @@ body.initial-lock {
 
 @keyframes wave {
   0% {
-    height: 2px;
+    transform: scaleY(0.25);
   }
 
   100% {
-    height: 8px;
+    transform: scaleY(1);
   }
 }
 
@@ -513,6 +514,22 @@ body.initial-lock {
   text-align: center;
 }
 
+.single-couple-block {
+  margin: clamp(8px, 1.5vh, 16px) 0;
+}
+
+.single-couple-block .groom-name,
+.single-couple-block .bride-name {
+  font-size: clamp(1.52rem, 4.8vw, 1.95rem);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.single-couple-block .script-ampersand {
+  font-size: clamp(1.45rem, 4.8vw, 1.8rem);
+  margin: 6px 0;
+}
+
 .groom-name,
 .bride-name {
   font-family: var(--font-script);
@@ -733,6 +750,7 @@ body.initial-lock {
   text-align: center;
   z-index: 15;
   overflow: hidden;
+  contain: layout style;
 }
 
 /* Subtle corner curved watermark rings matching reference */
@@ -1043,24 +1061,6 @@ body.initial-lock {
   object-fit: fill;
   z-index: 4;
   pointer-events: none;
-  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.25));
-}
-
-.scratch-canvas.fade-out {
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* 3. The Ornate Gold Arch Frame Overlay */
-.scratch-frame-overlay {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-  z-index: 4;
-  pointer-events: none;
-  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
 }
 
 /* 4. Scratch Hint Pill */
@@ -1115,6 +1115,7 @@ body.initial-lock {
   flex-direction: column;
   align-items: center;
   text-align: center;
+  contain: layout style;
 }
 
 .ornate-frame {
@@ -1772,6 +1773,7 @@ body.initial-lock {
 .scroll-section.in-view {
   opacity: 1;
   transform: translateY(0);
+  will-change: auto;
 }
 
 /* ==========================================================================
@@ -1805,7 +1807,7 @@ body.initial-lock {
   inset: 0;
   pointer-events: none;
   opacity: 0.14;
-  background-image: 
+  background-image:
     linear-gradient(45deg, rgba(201, 161, 90, 0.35) 1px, transparent 1px),
     linear-gradient(-45deg, rgba(201, 161, 90, 0.35) 1px, transparent 1px);
   background-size: 80px 80px;
@@ -1972,12 +1974,27 @@ body.initial-lock {
   flex-shrink: 0;
 }
 
+.event-time-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.25;
+}
+
 .event-time-text {
   font-family: var(--font-serif);
   font-size: 0.82rem;
   font-weight: 700;
   color: #8C1628;
   letter-spacing: 0.04em;
+}
+
+.event-time-sub {
+  font-family: var(--font-serif);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #7A583A;
+  letter-spacing: 0.05em;
 }
 
 .event-bullet {
@@ -2126,11 +2143,11 @@ body.initial-lock {
 
 .venue-script-title {
   font-family: 'Alex Brush', cursive;
-  font-size: clamp(2.3rem, 7.8vw, 3rem);
+  font-size: clamp(1.75rem, 5.8vw, 2.25rem);
   font-weight: 400;
   color: #FFF9F2;
-  margin: 0 0 10px 0;
-  line-height: 1.15;
+  margin: 0 0 12px 0;
+  line-height: 1.22;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
 }
 
@@ -2337,7 +2354,8 @@ body.initial-lock {
 .final-date-location {
   font-family: var(--font-display, var(--font-serif));
   font-size: 0.65rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
   text-transform: uppercase;
   color: #7A583A;
   font-weight: 600;
