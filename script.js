@@ -296,7 +296,8 @@ function initCalendarAndSharing() {
           `With the blessings of Allah, we joyfully invite you and your family to celebrate the wedding ceremony of:\n\n` +
           `✦ *Mohamed Ansher. A* & *Nasreen. M*\n\n` +
           `📅 *Sunday, 10 January 2027*\n` +
-          `⏰ *10:30 AM – 12:30 PM*\n` +
+          `⏰ *10:30 AM – 12:30 PM* — Nikkah & Celebration\n` +
+          `🍽️ *12:30 PM Onwards* — Walimah\n` +
           `📍 *Muslim Thozhil Varthaham Sangam Mahal*, Market Road, Sivakasi\n` +
           `🗺️ *Directions:* https://share.google/l7HHI9iZytrSHkWiG\n\n` +
           `Kindly view our digital wedding invitation here:\n${window.location.href}`
