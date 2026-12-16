@@ -70,6 +70,12 @@ body.initial-lock {
   z-index: 1;
 }
 
+@media (max-width: 599px) {
+  .ambient-backdrop {
+    display: none;
+  }
+}
+
 #luxury-particles {
   position: fixed;
   inset: 0;
@@ -727,7 +733,8 @@ body.initial-lock {
   width: 100%;
   max-width: 100%;
   height: auto;
-  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65));
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.45));
+  transform: translateZ(0);
   display: block;
 }
 
